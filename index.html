@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>THE EAVE</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    html, body { margin: 0; font-family: 'Raleway', sans-serif; background:#000; }
+    body.no-scroll { overflow: hidden; }
+
+    .hero { position: relative; overflow: hidden; min-height: 100vh; container-type: inline-size; }
+    .bg-image { width: 100%; height: auto; display: block; }
+
+    .hero::after {
+      content: ""; position: absolute; inset: 0; background: rgba(20,20,20,0.45);
+      opacity: 0; transition: opacity 300ms ease; z-index: 2; pointer-events: none;
+    }
+    .hero:hover::after, .hero:focus-within::after { opacity: 1; }
+    .hero.dim::after { opacity: 1; }
+    @media (hover:none){ .hero:hover::after{ opacity: 0; } }
+
+    .hero__brand {
+      position: absolute; top: 1rem; left: 1rem; color:#fff; z-index:4;
+      font-weight:600; letter-spacing:.06em; font-size: clamp(.9rem,2vw,1.25rem);
+    }
+
+    .content {
+      position: absolute; top: 5%; left: 50%; transform: translateX(-50%);
+      color:#fff; z-index:4; padding:0 1rem; max-width:1000px; width:100%; text-align:center;
+    }
+
+    .content h1 {
+      margin:0; font-weight:700; letter-spacing:.06em; line-height:1.2;
+      font-size: clamp(1rem, 6vw, 3rem);
+    }
+    @supports (font-size:1cqw){ .content h1{ font-size: clamp(1rem, 6cqw, 3rem);} }
+
+    .divider { width:min(60%,320px); height:1px; background:#cfcfcf; opacity:.5; margin:1rem auto; border:0; }
+
+    .desc {
+      margin-top:1rem; font-weight:400; line-height:1.5; color:#d0d0d0;
+      font-size: clamp(.58rem,1.7vw,1rem); display:none; opacity:0;
+    }
+    @supports (font-size:1cqw){ .desc{ font-size: clamp(.58rem,1.7cqw,1rem);} }
+    .desc--show { display:block; animation: fadeInQuick 120ms ease forwards; font-size: clamp(.55rem,1.5vw,1rem); }
+    @supports (font-size:1cqw){ .desc--show{ font-size: clamp(.55rem,1.5cqw,1rem);} }
+    @keyframes fadeInQuick { to { opacity:1; } }
+
+    /* ===== Crawl ===== */
+    .crawl-wrap {
+      position: relative; margin:0 auto; height: clamp(280px,65vh,740px); width:min(80%,900px);
+      perspective:700px; overflow:hidden;
+      -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 8%, #000 80%, transparent 100%);
+              mask-image: linear-gradient(to top, transparent 0%, #000 8%, #000 80%, transparent 100%);
+    }
+    .crawl-wrap.is-hidden { display:none !important; }
+    .crawl {
+      position:absolute; left:50%; width:100%;
+      transform: translateX(-50%) rotateX(25deg) translateY(35vh);
+      transform-origin: 50% 100%;
+      text-align:center; letter-spacing:.02em; line-height:1.6; color:#d0d0d0;
+      font-size: clamp(.9rem, 2.6vw, 1.6rem);
+      animation: crawl 140s linear 1;
+      will-change: transform; pointer-events:none;
+    }
+    @supports (font-size:1cqw){ .crawl{ font-size: clamp(.9rem, 2.6cqw, 1.6rem);} }
+    @keyframes crawl{
+      0%   { transform: translateX(-50%) rotateX(25deg) translateY(35vh); }
+      100% { transform: translateX(-50%) rotateX(25deg) translateY(-260vh); }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .crawl-wrap{ display:none !important; }
+      .desc{ display:block; opacity:1; }
+    }
+
+    /* Pins */
+    .pins{ position:absolute; inset:0; z-index:3; }
+    .pin{
+      position:absolute; left: calc(var(--x,0)*1%); top: calc(var(--y,0)*1%); width: calc(var(--w,30)*1%);
+      border-radius:6px; transform-origin:center; opacity:.8; transform:none;
+      transition: opacity 500ms ease, transform 400ms ease;
+    }
+    .pin.reveal.in{ opacity:1; transform:none; }
+    .pin.reveal.in:hover{ opacity:1 !important; transform: scale(1.5); }
+
+    /* ===== AXON overlay (absolute; pinned to document; centered over background image) */
+    .axon-overlay{
+      position: absolute; top: 0; left: 0; right: 0;
+      z-index: 9999;
+      background: transparent;
+      pointer-events: none;
+      opacity: 0; visibility: hidden; transition: opacity 200ms ease, visibility 0s linear 200ms;
+    }
+    .axon-overlay.show{ opacity: 1; visibility: visible; transition: opacity 200ms ease; }
+
+    .axon-overlay img{
+      position: absolute;
+      transform: translate(-50%, -50%); /* left/top set via JS */
+      width: 350vw; height: 350vh;
+      object-fit: contain;
+      display: block;
+      user-select: none; -webkit-user-drag: none;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="hero" id="hero">
+    <div class="hero__brand">WANLU LIU</div>
+
+    <img class="bg-image" src="Opening GIF3.gif" alt="Background">
+
+    <div class="content">
+      <h1>THE EAVE</h1>
+      <hr class="divider" />
+
+      <div class="crawl-wrap" aria-hidden="false" aria-label="Project description scrolling text">
+        <div class="crawl">
+          The Eave is a metropolitan shelter designed to address the vulnerabilities of dense cities like New York, whose extreme infrastructure and population density were exposed during the 2020 pandemic. Serving dual functions, it operates as a regular facility in normal times and expands above ground during emergencies to provide healthcare, living space, and education programs for displaced residents. Inspired by the form of a protective umbrella, The Eave relieves overcrowded hospitals, prioritizes those in need, and supports long-term recovery by helping residents reenter the workforce—transforming individual shelter into city-scale protection.
+        </div>
+      </div>
+
+      <p class="desc" id="project-desc">
+        The Eave is a metropolitan shelter designed to address the vulnerabilities of dense cities like New York, whose extreme infrastructure and population density were exposed during the 2020 pandemic. Serving dual functions, it operates as a regular facility in normal times and expands above ground during emergencies to provide healthcare, living space, and education programs for displaced residents. Inspired by the form of a protective umbrella, The Eave relieves overcrowded hospitals, prioritizes those in need, and supports long-term recovery by helping residents reenter the workforce—transforming individual shelter into city-scale protection.
+      </p>
+    </div>
+
+    <div class="pins">
+      <img class="pin reveal" data-reveal="fade-up"  style="--x: 5;  --y: 32;  --w: 23.5;" src="Image 1.png" alt="Image 1" loading="eager">
+      <img class="pin reveal" data-reveal="scale"    style="--x: 5;  --y: 45.5; --w: 24;"   src="Image 2.png" alt="Image 2" loading="eager">
+      <img class="pin reveal" data-reveal="fade-left"style="--x: 5;  --y: 63;  --w: 24;"   src="Image 3.png" alt="Image 3" loading="eager">
+    </div>
+  </main>
+
+  <div class="axon-overlay" id="axonOverlay" aria-hidden="true" role="dialog" aria-label="Axon full-screen">
+    <img src="axon.png" alt="Axon" id="axonImg">
+  </div>
+
+  <script>
+    // Reveal pins on scroll
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+        return;
+      }
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { root:null, rootMargin:'0px 0px -10% 0px', threshold:0.15 });
+      els.forEach((el,i)=>{ el.style.transitionDelay = (i*80)+'ms'; io.observe(el); });
+    })();
+  </script>
+
+  <!-- Fallback: force show pins if reveal didn't trigger -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      requestIdleCallback?.(() => {
+        document.querySelectorAll('.reveal:not(.in)').forEach(el => el.classList.add('in'));
+      }) || setTimeout(() => {
+        document.querySelectorAll('.reveal:not(.in)').forEach(el => el.classList.add('in'));
+      }, 800);
+    });
+  </script>
+
+  <!-- ✅ Show paragraph when crawl finishes or leaves view -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const wrap = document.querySelector('.crawl-wrap');
+      const crawl = document.querySelector('.crawl');
+      const desc  = document.getElementById('project-desc');
+
+      // If anything critical is missing, just show the paragraph.
+      if (!wrap || !crawl || !desc) return;
+      if (reduced) { desc.classList.add('desc--show'); return; }
+
+      let seenOnce = false;
+
+      const finish = () => {
+        wrap.classList.add('is-hidden');
+        wrap.setAttribute('aria-hidden','true');
+        desc.classList.add('desc--show');
+      };
+
+      // Observe when the crawl leaves the wrap (scrolled out by its own animation)
+      const io = new IntersectionObserver((entries) => {
+        const e = entries[0];
+        if (!e) return;
+        if (e.intersectionRatio > 0) {
+          seenOnce = true;
+        } else if (seenOnce) {
+          crawl.style.animation = 'none';
+          io.disconnect();
+          finish();
+        }
+      }, { root: wrap, threshold: 0 });
+
+      io.observe(crawl);
+
+      // If the animation ends normally, show the paragraph.
+      crawl.addEventListener('animationend', () => {
+        io.disconnect();
+        finish();
+      }, { once: true });
+
+      // Safety fallback in case events don't fire (timing buffer > animation length)
+      setTimeout(() => {
+        if (!desc.classList.contains('desc--show')) {
+          io.disconnect();
+          finish();
+        }
+      }, 160000); // 160s > 140s animation
+    });
+  </script>
+
+  <!-- Popup: click middle 30% HORIZONTAL band to toggle; image is centered over the background image (hero) and pinned to it. -->
+  <script>
+    (function () {
+      const overlay = document.getElementById('axonOverlay');
+      const axonImg  = document.getElementById('axonImg');
+      const hero = document.getElementById('hero');
+      if (!overlay || !axonImg || !hero) return;
+
+      const positionOverHeroCenter = () => {
+        const rect = hero.getBoundingClientRect();
+        const docCenterX = window.scrollX + rect.left + rect.width  / 2;
+        const docCenterY = window.scrollY + rect.top  + rect.height / 2;
+        axonImg.style.left = docCenterX + 'px';
+        axonImg.style.top  = docCenterY + 'px';
+      };
+
+      let resizeTimer = null;
+      const onResize = () => {
+        if (!overlay.classList.contains('show')) return;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(positionOverHeroCenter, 60);
+      };
+
+      let ro;
+      const observeHero = () => {
+        if ('ResizeObserver' in window) {
+          ro = new ResizeObserver(() => {
+            if (overlay.classList.contains('show')) positionOverHeroCenter();
+          });
+          ro.observe(hero);
+        }
+      };
+      const unobserveHero = () => { if (ro) { ro.disconnect(); ro = null; } };
+
+      const showOverlay = () => {
+        positionOverHeroCenter();
+        overlay.classList.add('show');
+        overlay.setAttribute('aria-hidden','false');
+        hero.classList.add('dim');
+        window.addEventListener('resize', onResize, { passive: true });
+        observeHero();
+      };
+      const hideOverlay = () => {
+        overlay.classList.remove('show');
+        overlay.setAttribute('aria-hidden','true');
+        hero.classList.remove('dim');
+        window.removeEventListener('resize', onResize);
+        unobserveHero();
+      };
+      const toggleOverlay = () => {
+        if (overlay.classList.contains('show')) hideOverlay(); else showOverlay();
+      };
+
+      // Middle 30% horizontal band toggles popup
+      document.addEventListener('click', (e) => {
+        const xFrac = e.clientX / window.innerWidth;
+        const inHorizontalBand = xFrac >= 0.35 && xFrac <= 0.65;
+        if (inHorizontalBand) toggleOverlay();
+      });
+
+      // Esc closes
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('show')) hideOverlay();
+      });
+    })();
+  </script>
+
+  <!-- Slow wheel scroll on this site -->
+  <script>
+    (function () {
+      const factor = 0.10; // smaller = slower scrolling
+      let ctrlDown = false;
+      document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey) ctrlDown = true; });
+      document.addEventListener('keyup',   e => { if (!e.ctrlKey && !e.metaKey) ctrlDown = false; });
+
+      window.addEventListener('wheel', function (e) {
+        if (ctrlDown) return;
+
+        const el = e.target.closest('*');
+        if (el) {
+          const style = getComputedStyle(el);
+          const canScrollY = el.scrollHeight > el.clientHeight && (style.overflowY === 'auto' || style.overflowY === 'scroll');
+          const canScrollX = el.scrollWidth  > el.clientWidth  && (style.overflowX === 'auto' || style.overflowX === 'scroll');
+          if (canScrollY || canScrollX) return;
+        }
+
+        e.preventDefault();
+        window.scrollBy({
+          top: e.deltaY * factor,
+          left: e.deltaX * factor,
+          behavior: 'auto'
+        });
+      }, { passive: false });
+    })();
+  </script>
+</body>
+</html>
