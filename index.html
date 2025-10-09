@@ -353,7 +353,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (overlay.classList.contains('show')) hideOverlay(); else showOverlay();
       };
 
-      
+      // Middle 30% horizontal band toggles popup
       document.addEventListener('click', (e) => {
         const xFrac = e.clientX / window.innerWidth;
         const inHorizontalBand = xFrac >= 0.35 && xFrac <= 0.65;
@@ -369,7 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   <script>
     (function () {
-      const factor = 0.10; 
+      const factor = 0.10; // smaller = slower scrolling
       let ctrlDown = false;
       document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey) ctrlDown = true; });
       document.addEventListener('keyup',   e => { if (!e.ctrlKey && !e.metaKey) ctrlDown = false; });
