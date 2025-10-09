@@ -6,12 +6,72 @@
   <title>THE EAVE</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap" rel="stylesheet"/>
 
   <style>
     html, body { margin: 0; font-family: 'Raleway', sans-serif; background:#000; }
     body.no-scroll { overflow: hidden; }
 
-    .hero { position: relative; overflow: hidden; min-height: 100vh; container-type: inline-size; }
+    #landing {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #000;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: opacity 0.6s ease;
+      overflow: hidden;
+
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      height: 100vh;
+    }
+    #landing.hidden { opacity: 0; pointer-events: none; }
+
+    #landing h1 { display: none; }
+
+    .scrolling-text-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      overflow: hidden;
+      gap: 0;
+    }
+
+    .scrolling-text {
+      white-space: nowrap;
+      display: inline-block;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: #ccc;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+    }
+
+    .left-to-right { animation: scrollLTR 25s linear ; }
+    .right-to-left { animation: scrollRTL 25s linear ; }
+
+    .scrolling-text:nth-child(2n) { animation-duration: 15s; }
+    .scrolling-text:nth-child(3n) { animation-duration: 15s; }
+
+    @keyframes scrollLTR {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    @keyframes scrollRTL {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .hero { position: relative; overflow: hidden; min-height: 100vh; container-type: inline-size; display:none; }
     .bg-image { width: 100%; height: auto; display: block; }
 
     .hero::after {
@@ -49,7 +109,6 @@
     @supports (font-size:1cqw){ .desc--show{ font-size: clamp(.55rem,1.5cqw,1rem);} }
     @keyframes fadeInQuick { to { opacity:1; } }
 
-    /* ===== Crawl ===== */
     .crawl-wrap {
       position: relative; margin:0 auto; height: clamp(280px,65vh,740px); width:min(80%,900px);
       perspective:700px; overflow:hidden;
@@ -76,7 +135,6 @@
       .desc{ display:block; opacity:1; }
     }
 
-    /* Pins */
     .pins{ position:absolute; inset:0; z-index:3; }
     .pin{
       position:absolute; left: calc(var(--x,0)*1%); top: calc(var(--y,0)*1%); width: calc(var(--w,30)*1%);
@@ -86,7 +144,6 @@
     .pin.reveal.in{ opacity:1; transform:none; }
     .pin.reveal.in:hover{ opacity:1 !important; transform: scale(1.5); }
 
-    /* ===== AXON overlay (absolute; pinned to document; centered over background image) */
     .axon-overlay{
       position: absolute; top: 0; left: 0; right: 0;
       z-index: 9999;
@@ -98,7 +155,7 @@
 
     .axon-overlay img{
       position: absolute;
-      transform: translate(-50%, -50%); /* left/top set via JS */
+      transform: translate(-50%, -50%);
       width: 350vw; height: 350vh;
       object-fit: contain;
       display: block;
@@ -107,7 +164,25 @@
     }
   </style>
 </head>
-<body>
+<body class="no-scroll">
+
+  <div id="landing" aria-hidden="false" role="button" tabindex="0">
+    <h1>THE EAVE</h1>
+
+    <div class="scrolling-text-container" aria-hidden="true">
+      <div class="scrolling-text left-to-right">Emergency Department and Intensive Care Unit Overcrowding During Pandemic Hospital Capacity and Pandemic Pandemic Short-term forecast of ICU beds in times of crisis Fair Allocation of Scarce Medical Resources in the Time of Pandemic Critical Care Surge Response Strategies for the 2020 Pandemic Lessons From The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded Emergency Department and Intensive Care Unit Overcrowding During Pandemic Hospital Capacity and Pandemic Pandemic Short-term forecast of ICU beds in times of crisis Fair Allocation of Scarce Medical Resources in the Time of Pandemic Critical Care Surge Response Strategies for the 2020 Pandemic Lessons From The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded Fair Allocation of Scarce Medical Resources in the Time of Pandemic Emergency Department and Intensive Care Unit Overcrowding During Pandemic Hospital Capacity and Pandemic Pandemic Short-term forecast of ICU beds in times of crisis Fair Allocation of Scarce Medical Resources in the Time of Pandemic Critical Care Surge Response Strategies for the 2020 Pandemic Lessons From The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded Emergency Department and Intensive Care Unit Overcrowding During Pandemic Hospital Capacity and Pandemic Pandemic Short-term forecast of ICU beds in times of crisis Fair Allocation of Scarce Medical Resources in the Time of Pandemic Critical Care Surge Response Strategies for the 2020 Pandemic Lessons From The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded Fair Allocation of Scarce Medical Resources in the Time of Pandemic</div>
+      <div class="scrolling-text right-to-left">What to know about a key metric Doctors warn hospitals bursting as pandemic cases soar Patient Transfers From Overall and Caseload-Strained US Hospitals New research finds association between Pandemic hospital use and mortality Understanding and Addressing the US Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic The Changing Face of the ICU During Pandemic Return of face masks at major hospitals as huge spike in new Nimbus and Stratus Pandemic strains sparks winter fears More Hospitals Will Get Dangerously Overcrowded Researchers Project Strained US Hospitals Understanding and Addressing the US Hospital Bed Shortage The Changing Face of the ICU During Pandemic Return of face masks at major hospitals as huge spike in new Nimbus and Stratus Pandemic strains sparks winter fears New research finds association between Pandemic hospital use and mortality What to know about a key metric Doctors warn hospitals bursting as pandemic cases soar Patient Transfers From Overall and Caseload-Strained US Hospitals New research finds association between Pandemic hospital use and mortality Understanding and Addressing the US Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic The Changing Face of the ICU During Pandemic Return of face masks at major hospitals as huge spike in new Nimbus and Stratus Pandemic strains sparks winter fears Pandemic hospital use and mortality</div>
+      <div class="scrolling-text left-to-right">Strained US Hospitals Understanding and Addressing the US Hospital Bed Shortage The Changing Face of the ICU During Pandemic Return of face masks at major hospitals as huge spike in new Nimbus and Stratus Pandemic strains sparks winter fears New research finds association between Pandemic hospital use and mortality More Hospitals Will Get Dangerously Overcrowded Researchers Project Fair Allocation of Scarce Medical Resources in the Time of Pandemic Strained US Hospitals Understanding and Addressing the US Hospital Bed Shortage The Changing Face of the ICU During Pandemic Return of face masks at major hospitals as huge spike in new Nimbus and Stratus Pandemic strains sparks winter fears New research finds association between Pandemic hospital use and mortality More Hospitals Will Get Dangerously Overcrowded Researchers Project Fair Allocation of Scarce Medical Resources in the Time of Pandemic Strained US Hospitals Understanding and Addressing the US Hospital Bed Shortage The Changing Face of the ICU During Pandemic Return of face masks at major hospitals as huge spike in new Nimbus and Stratus Pandemic strains sparks winter fears New research finds association between Pandemic hospital use and mortality More Hospitals Will Get Dangerously Overcrowded Researchers Project Fair Allocation</div>
+      <div class="scrolling-text right-to-left">Fair Allocation of Scarce Medical Resources in the Time of Pandemic Critical Care Surge Response Strategies for the 2020 Pandemic Lessons From The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded researchers project Virtual care clinics did little to ease crowded ERs during Pandemic pandemic study finds Hospital-at-Home Expands Hospital Capacity During Pandemic ICU capacity explained What to know about a key metric Doctors warn hospitals bursting as pandemic cases soar Patient Transfers From Overall and Caseload-Strained Hospitals New research finds association between Pandemic hospital use and mortality Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic Fair Allocation of Scarce Medical Resources in the Time of Pandemic Fair Allocation of Scarce Medical Resources in the Time of Pandemic Critical Care Surge Response Strategies for the 2020 Pandemic Lessons From The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded researchers project Virtual care clinics did little to ease crowded ERs during Pandemic pandemic study finds Hospital-at-Home Expands Hospital Capacity During Pandemic ICU capacity explained What to know about a key metric Doctors warn hospitals bursting as pandemic cases soar Patient Transfers From Overall and Caseload-Strained Hospitals New research finds association between Pandemic hospital use and mortality Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic Pandemic hospital use and mortality Fair Allocation of Scarce Medical Resources</div>
+      <div class="scrolling-text left-to-right">Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic The Changing Face of the ICU During Pandemic Return of face masks at major hospitals as huge spike in new Pandemic strains sparks winter fears More Hospitals Will Get Dangerously Overcrowded Researchers Project ICU capacity Working Group Improving ICU Capacity During Pandemic Outbreaks Impact of Hospital Strain on Excess Deaths During the Pandemic Hospitals transferred fewer patients amid Pandemic surges potentially compromising care Emergency Department Visits And Hospital Capacity During Pandemic Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic The Changing Face of the ICU During Pandemic Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic The Changing Face of the ICU During Pandemic Return of face masks at major hospitals as huge spike in new Pandemic strains sparks winter fears More Hospitals Will Get Dangerously Overcrowded Researchers Project ICU capacity Working Group Improving ICU Capacity During Pandemic Outbreaks Impact of Hospital Strain on Excess Deaths During the Pandemic Hospitals transferred fewer patients amid Pandemic surges potentially compromising care Emergency Department Visits And Hospital Capacity During Pandemic Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic The Changing Face of the ICU During Pandemic</div>
+      <div class="scrolling-text right-to-left">The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded researchers project Virtual care clinics did little to ease crowded ERs during Pandemic pandemic study finds Hospital-at-Home Expands Hospital Capacity During Pandemic ICU capacity explained What to know about a key metric Doctors warn hospitals bursting as pandemic cases soar Patient Transfers From Overall and Caseload-Strained Hospitals New research finds association between Pandemic hospital use and mortality Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic The Changing Face of the ICU During Pandemic Return of face masks at major hospitals as huge spike in new Pandemic strains sparks winter fears More Hospitals Will Get Dangerously Overcrowded The Pandemic Crisis Overcrowding Hospitals Cost Lives The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded researchers project Virtual care clinics did little to ease crowded ERs during Pandemic pandemic study finds Hospital-at-Home Expands Hospital Capacity During Pandemic ICU capacity explained What to know about a key metric Doctors warn hospitals bursting as pandemic cases soar Patient Transfers From Overall and Caseload-Strained Hospitals New research finds association between Pandemic hospital use and mortality Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic The Changing Face of the ICU During Pandemic Return of face masks at major hospitals as huge spike in new Pandemic strains sparks winter fears More Hospitals Will Get Dangerously Overcrowded The Pandemic Crisis Overcrowding Hospitals Cost Many Lives</div>
+      <div class="scrolling-text left-to-right">Overcrowding During Pandemic Hospital Capacity and Pandemic Pandemic Short-term forecast of ICU beds in times of crisis Fair Allocation of Scarce Medical Resources in the Time of Pandemic Critical Care Surge Response Strategies for the 2020 Pandemic Lessons From The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded Emergency Department and Intensive Care Unit Overcrowding During Pandemic Hospital Capacity and Pandemic Pandemic Short-term forecast of ICU beds in times of crisis Fair Allocation of Scarce Medical Resources in the Time of Pandemic Critical Care Surge Response Strategies for the 2020 Pandemic Lessons From The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded Emergency Department and Intensive Care Unit Overcrowding During Pandemic Hospital Capacity and Pandemic Pandemic Short-term forecast of ICU beds in times of crisis Fair Allocation of Scarce Medical Resources in the Time of Pandemic Critical Care Surge Response Strategies for the 2020 Pandemic Lessons From The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded Emergency Department and Intensive Care Unit Overcrowding During Pandemic Hospital Capacity and Pandemic Pandemic Short-term forecast of ICU beds in times of crisis Fair Allocation</div>
+      <div class="scrolling-text right-to-left">Researchers Project ICU capacity Working Group Improving ICU Capacity During Pandemic Outbreaks Impact of Hospital Strain on Excess Deaths During the Pandemic Hospitals transferred fewer patients amid Pandemic surges potentially compromising care Emergency Department Visits And Hospital Capacity During Pandemic Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic The Changing Face of the ICU During Pandemic Return of face masks at major hospitals as huge spike in new Pandemic strains sparks winter fears More Hospitals Will Get Dangerously Overcrowded Researchers Project Rising Urban Migration as Residents Leave Cities Pandemic-driven Migration Patterns Change Urban Density Remote Work Sparks Population Shift Out of Overcrowded Urban Areas Suburban and Rural Areas See Influx as Urban Residents Researchers Project ICU capacity Working Group Improving ICU Capacity During Pandemic Outbreaks Impact of Hospital Strain on Excess Deaths During the Pandemic Hospitals transferred fewer patients amid Pandemic surges potentially compromising care Emergency Department Visits And Hospital Capacity During Pandemic Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic The Changing Face of the ICU During Pandemic Return of face masks at major hospitals as huge spike in new Pandemic strains sparks winter fears More Hospitals Will Get Dangerously Overcrowded Researchers Project Rising Urban Migration as Residents Leave Cities Pandemic-driven Migration Patterns Change Urban Density Remote Work Sparks Population Shift Out of Overcrowded Urban Areas Suburban and Rural Areas See Influx as Urban Residents Leave the City in Masses</div>
+      <div class="scrolling-text left-to-right">Pandemic-driven Migration Patterns Change Urban Density Remote Work Sparks Population Shift Out of Overcrowded Urban Areas Suburban and Rural Areas See Influx as Urban Residents Relocate Urban Exodus Alters Housing and Infrastructure Demand Pandemic Pushes Residents to Reconsider City Living Pandemic-driven Migration Patterns Change Urban Density Remote Work Sparks Population Shift Out of Overcrowded Urban Areas Suburban and Rural Areas See Influx as Urban Residents Relocate Urban Exodus Alters Housing and Infrastructure Demand Pandemic Pushes Residents to Reconsider City Living Pandemic-driven Migration Patterns Change Urban Density Remote Work Sparks Population Shift Out of Overcrowded Urban Areas Suburban and Rural Areas See Influx as Urban Residents Relocate Urban Exodus Alters Housing and Infrastructure Demand Pandemic Pushes Residents to Reconsider City Living The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded researchers project Virtual care clinics did little to ease crowded ERs during Pandemic pandemic study finds Hospital-at-Home Expands Hospital Capacity During Pandemic ICU capacity explained What to know about a key metric Doctors warn hospitals bursting as pandemic cases soar Patient Transfers From Overall and Caseload-Strained Hospitals New research finds association between Pandemic hospital use and mortality Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic The Changing Face of the ICU During Pandemic Return of face masks at major hospitals as huge spike in new Pandemic strains sparks winter fears More Hospitals Will Get Dangerously Overcrowded The Pandemic Crisis Overcrowding Hospitals Cost Lives</div>
+      <div class="scrolling-text right-to-left">Scarce Medical Resources in the Time of Pandemic Critical Care Surge Response Strategies for the 2020 Pandemic Lessons From The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded researchers project Virtual care clinics did little to ease crowded ERs during Pandemic pandemic study finds Hospital-at-Home Expands Hospital Capacity During Pandemic ICU capacity explained What to know about a key metric Doctors warn hospitals bursting as pandemic cases soar Patient Transfers From Overall and Caseload-Strained Hospitals New research finds association between Pandemic hospital use and mortality Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic Fair Allocation of Scarce Medical Resources in the Time of Pandemic Scarce Medical Resources in the Time of Pandemic Critical Care Surge Response Strategies for the 2020 Pandemic Lessons From The Pandemic Crisis Overcrowding Hospitals Cost Lives Hospitals will get dangerously overcrowded researchers project Virtual care clinics did little to ease crowded ERs during Pandemic pandemic study finds Hospital-at-Home Expands Hospital Capacity During Pandemic ICU capacity explained What to know about a key metric Doctors warn hospitals bursting as pandemic cases soar Patient Transfers From Overall and Caseload-Strained Hospitals New research finds association between Pandemic hospital use and mortality Understanding and Addressing Hospital Bed Shortage Global Challenges to Public Health Care Systems during Pandemic Fair Allocation of Scarce Medical Resources in the Time of Pandemic Scarce Medical Resources in the Time of Pandemic Critical Care Surge Response Strategies for the 2020 Pandemic </div>
+    </div>
+  </div>
+
   <main class="hero" id="hero">
     <div class="hero__brand">WANLU LIU</div>
 
@@ -140,6 +215,37 @@
   </div>
 
   <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const landing = document.getElementById('landing');
+      const hero = document.getElementById('hero');
+
+      // dismiss landing and reveal hero; stop propagation so Axon click doesn't trigger
+      const dismiss = (e) => {
+        if (e) {
+          // stop event from reaching document-level click listeners (Axon)
+          e.stopImmediatePropagation?.();
+          e.stopPropagation?.();
+          e.preventDefault?.();
+        }
+
+        if (landing.classList.contains('hidden')) return;
+        landing.classList.add('hidden');
+
+        setTimeout(() => {
+          landing.style.display = 'none';
+          hero.style.display = 'block';
+          document.body.classList.remove('no-scroll');
+        }, 600); // match CSS transition
+      };
+
+      landing.addEventListener('click', dismiss, { passive: false });
+      landing.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') dismiss(e);
+      }, { passive: false });
+    });
+  </script>
+
+  <script>
     // Reveal pins on scroll
     (function () {
       if (!('IntersectionObserver' in window)) {
@@ -156,7 +262,6 @@
     })();
   </script>
 
-  <!-- Fallback: force show pins if reveal didn't trigger -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       requestIdleCallback?.(() => {
@@ -167,58 +272,35 @@
     });
   </script>
 
-  <!-- ✅ Show paragraph when crawl finishes or leaves view -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const wrap = document.querySelector('.crawl-wrap');
-      const crawl = document.querySelector('.crawl');
-      const desc  = document.getElementById('project-desc');
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wrap = document.querySelector('.crawl-wrap');
+  const crawl = document.querySelector('.crawl');
+  const desc = document.getElementById('project-desc');
 
-      // If anything critical is missing, just show the paragraph.
-      if (!wrap || !crawl || !desc) return;
-      if (reduced) { desc.classList.add('desc--show'); return; }
+  if (!wrap || !crawl || !desc) return;
+  if (reduced) { desc.classList.add('desc--show'); return; }
 
-      let seenOnce = false;
+  const finish = () => {
+    wrap.classList.add('is-hidden');
+    wrap.setAttribute('aria-hidden','true');
+    desc.classList.add('desc--show');
 
-      const finish = () => {
-        wrap.classList.add('is-hidden');
-        wrap.setAttribute('aria-hidden','true');
-        desc.classList.add('desc--show');
-      };
+    // remove any mask/overflow issues
+    desc.style.overflow = 'visible';
+    desc.style.maxHeight = 'none';
+  };
 
-      // Observe when the crawl leaves the wrap (scrolled out by its own animation)
-      const io = new IntersectionObserver((entries) => {
-        const e = entries[0];
-        if (!e) return;
-        if (e.intersectionRatio > 0) {
-          seenOnce = true;
-        } else if (seenOnce) {
-          crawl.style.animation = 'none';
-          io.disconnect();
-          finish();
-        }
-      }, { root: wrap, threshold: 0 });
+  // Always show paragraph after animation ends
+  crawl.addEventListener('animationend', finish, { once: true });
 
-      io.observe(crawl);
+  // Fallback if intersection observer doesn't trigger
+  setTimeout(finish, 160000);
+});
 
-      // If the animation ends normally, show the paragraph.
-      crawl.addEventListener('animationend', () => {
-        io.disconnect();
-        finish();
-      }, { once: true });
-
-      // Safety fallback in case events don't fire (timing buffer > animation length)
-      setTimeout(() => {
-        if (!desc.classList.contains('desc--show')) {
-          io.disconnect();
-          finish();
-        }
-      }, 160000); // 160s > 140s animation
-    });
   </script>
 
-  <!-- Popup: click middle 30% HORIZONTAL band to toggle; image is centered over the background image (hero) and pinned to it. -->
   <script>
     (function () {
       const overlay = document.getElementById('axonOverlay');
@@ -271,7 +353,7 @@
         if (overlay.classList.contains('show')) hideOverlay(); else showOverlay();
       };
 
-      // Middle 30% horizontal band toggles popup
+      
       document.addEventListener('click', (e) => {
         const xFrac = e.clientX / window.innerWidth;
         const inHorizontalBand = xFrac >= 0.35 && xFrac <= 0.65;
@@ -285,10 +367,9 @@
     })();
   </script>
 
-  <!-- Slow wheel scroll on this site -->
   <script>
     (function () {
-      const factor = 0.10; // smaller = slower scrolling
+      const factor = 0.10; 
       let ctrlDown = false;
       document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey) ctrlDown = true; });
       document.addEventListener('keyup',   e => { if (!e.ctrlKey && !e.metaKey) ctrlDown = false; });
@@ -313,5 +394,6 @@
       }, { passive: false });
     })();
   </script>
+
 </body>
 </html>
